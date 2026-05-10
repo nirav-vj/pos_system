@@ -13,6 +13,7 @@ use App\Http\Controllers\Web\Report\ReportController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Web\ExpenseCategory\ExpenseCategoryController;
 use App\Http\Controllers\Web\Expense\ExpenseController;
+use App\Http\Controllers\Web\POS\POSController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -62,6 +63,9 @@ Route::middleware('auth')->group(function () {
 
     // expenses
     Route::resource('expenses',ExpenseController::class);
+
+    // pos
+    Route::get('/pos', [POSController::class,'index'])->name('pos.index');
 });
 
 require __DIR__ . '/auth.php';
